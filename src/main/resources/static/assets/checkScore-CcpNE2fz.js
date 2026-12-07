@@ -1,0 +1,1 @@
+import{t as e}from"./request-CUbMCztv.js";function t(t){return e.get(`/check/list`,{params:t})}function n(){return e.get(`/check/institutions`)}function r(t){return e.post(`/check/execute`,t)}function i(t){return e.delete(`/check/${t}`)}export{n as i,r as n,t as r,i as t};

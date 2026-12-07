@@ -1,0 +1,41 @@
+server:
+  port: 8080
+  # 说明：图形验证码用 HttpSession 保存。Vercel 页面调 ngrok 接口属于“跨站”请求，
+  # 若登录总提示“验证码错误”，优先按《常见报错排查》改用无状态验证码；
+  # 备选方案是放开下面两行（需浏览器允许第三方 Cookie）：
+  # servlet:
+  #   session:
+  #     cookie:
+  #       same-site: none
+  #       secure: true
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/info_disclosure?useSSL=false&serverTimezone=UTC&characterEncoding=utf8
+    username: root
+    password: djsz823638gab
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: InfoDisclosureCourseProjectJwtSecretKey2026
+  expire: 86400000
+
+# 跨域额外白名单（逗号分隔，支持通配）。Vercel / ngrok 子域已在 CorsConfig 中内置通配，
+# 只有绑定了自定义域名时才需要在这里补。
+cors:
+  allowed-origins: 
+
